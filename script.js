@@ -21,9 +21,6 @@ function clean(s) {
     .replace(/…/g, "...").replace(/\u00a0/g, " ").replace(/[^\x20-\x7e\n]/g, "");
 }
 
-// Held keys and runs of spaces don't earn speed
-const countable = (s) => s.replace(/\s{2,}/g, " ").replace(/(.)\1{3,}/g, "$1$1$1").length;
-
 function shuffled(list) {
   const a = list.slice();
   for (let i = a.length - 1; i > 0; i--) {
@@ -225,7 +222,10 @@ function finish() {
 
   const weak = Object.entries(run.misses).sort((a, b) => b[1] - a[1]).slice(0, 5)
     .map(([c, n]) => `${c === " " ? "space" : c} (${n})`);
-  $("rKeys").textContent = weak.length ? "Keys you missed most: " + weak.join(", ") : "";
+  const skipped = practice ? 0 : run.value.length - countable(run.value);
+  $("rKeys").textContent = weak.length ? "Keys you missed most: " + weak.join(", ")
+    : skipped > 2 ? skipped + " characters didn't count (repeats or random keys)." : "";
+  makeCard(wpm, (practice ? "Practice " + (settings.lang === "banglish" ? "Banglish" : "English") : "Free Write"));
   draw(speeds);
 
   const runs = store.get("runs", []);
@@ -235,6 +235,7 @@ function finish() {
 
   $("stage").hidden = true;
   $("result").hidden = false;
+  $("shareNote").textContent = "";
   $("result").scrollIntoView({ block: "start" });
 }
 
@@ -265,6 +266,53 @@ function showHistory() {
     $("runs").append(li);
   }
 }
+
+/* ---------- share ---------- */
+const SITE = "https://speedkoto.pages.dev";
+let card = null;      // made when the run ends, so sharing can start right on tap
+
+async function makeCard(wpm, label) {
+  card = null;
+  try { await document.fonts.load("700 100px 'Bricolage Grotesque'"); await document.fonts.load("500 40px Figtree"); } catch (e) {}
+  const c = document.createElement("canvas");
+  c.width = c.height = 1080;
+  const g = c.getContext("2d");
+  const text = (s, y, size, color, family = "Figtree", weight = 500) => {
+    g.font = `${weight} ${size}px '${family}', Arial, sans-serif`;
+    g.fillStyle = color;
+    g.textAlign = "center";
+    g.fillText(s, 540, y);
+  };
+  g.fillStyle = "#1b1e1d"; g.fillRect(0, 0, 1080, 1080);
+  g.strokeStyle = "#343a37"; g.lineWidth = 4; g.strokeRect(50, 50, 980, 980);
+  text("Speed Koto?", 190, 72, "#6fcf97", "Bricolage Grotesque", 700);
+  text("My typing speed is", 350, 48, "#dde2df");
+  text(String(wpm), 650, 320, "#6fcf97", "Bricolage Grotesque", 700);
+  text("WPM", 740, 70, "#dde2df", "Bricolage Grotesque", 700);
+  text(label, 830, 38, "#9ba39f");
+  text("Tomar koto?  speedkoto.pages.dev", 965, 40, "#dde2df");
+  const message = `My typing speed is ${wpm} WPM. Tomar koto? ${SITE}`;
+  c.toBlob((blob) => { if (blob) card = { blob, message }; }, "image/png");
+}
+
+$("share").addEventListener("click", async () => {
+  if (!card) return;
+  const file = new File([card.blob], "speedkoto.png", { type: "image/png" });
+  try {
+    if (navigator.canShare?.({ files: [file] })) return await navigator.share({ files: [file], text: card.message });
+  } catch (e) {
+    if (e.name === "AbortError") return;      // closed the share menu
+  }
+  // No share menu (most laptops): save the picture and copy the text
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(card.blob);
+  a.download = "speedkoto.png";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  let copied = false;
+  try { await navigator.clipboard.writeText(card.message); copied = true; } catch (e) {}
+  $("shareNote").textContent = copied ? "Picture saved and message copied." : "Picture saved.";
+});
 
 /* ---------- input ---------- */
 box.addEventListener("input", () => {
@@ -412,11 +460,14 @@ $("clear").addEventListener("click", () => {
   showHistory();
 });
 
+const themeSwitch = () => $("theme").setAttribute("aria-checked", document.documentElement.getAttribute("data-theme") !== "light");
+themeSwitch();   // checked means dark
 $("theme").addEventListener("click", () => {
   const light = document.documentElement.getAttribute("data-theme") !== "light";
   if (light) document.documentElement.setAttribute("data-theme", "light");
   else document.documentElement.removeAttribute("data-theme");
   try { localStorage.setItem("theme", light ? "light" : "dark"); } catch (e) {}
+  themeSwitch();
 });
 
 showTopic();

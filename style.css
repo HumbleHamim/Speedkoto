@@ -20,7 +20,15 @@ header{position:sticky;top:0;z-index:5;background:var(--head);backdrop-filter:bl
 header .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
 .logo{font:700 1.25rem var(--display);text-decoration:none;color:var(--silver)}
 .logo span{color:var(--green)}
-.round{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:none}
+/* dark / light switch */
+.switch{position:relative;width:68px;height:34px;border-radius:99px;border:1px solid var(--line);background:var(--key);flex-shrink:0;color:var(--green)}
+.switch i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:var(--green);transition:transform .25s}
+.switch svg{position:absolute;top:7px;width:18px;height:18px;transition:opacity .25s}
+.switch .moon{left:9px}
+.switch .sun{right:9px;opacity:0}
+.switch[aria-checked="true"] i{transform:translateX(34px)}
+.switch[aria-checked="false"] .moon{opacity:0}
+.switch[aria-checked="false"] .sun{opacity:1}
 
 main{padding-top:36px;padding-bottom:40px}
 .hello{color:var(--green);font-weight:600}
