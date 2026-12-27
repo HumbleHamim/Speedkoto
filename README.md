@@ -18,19 +18,3 @@ Open `index.html` in a browser. No build step.
 ## Add practice lines
 Edit `texts.js`.
 
-## Terminal version (Python)
-The original command-line test is still here: `main.py` and `texts.txt`.
-
-On Windows, first install curses support:
-
-```bash
-pip install windows-curses
-```
-
-Then run:
-
-```bash
-git clone https://github.com/HumbleHamim/Python-WPM-Typing-Test.git
-cd Python-WPM-Typing-Test
-python main.py
-```
