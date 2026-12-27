@@ -87,9 +87,25 @@
       <figcaption>Speed over time (WPM)</figcaption>
     </figure>
     <p id="rKeys"></p>
-    <div class="btns"><button type="button" class="btn main" id="again">Try again</button><button type="button" class="btn" id="share">Share result</button></div>
+    <div class="btns"><button type="button" class="btn main" id="again">Try again</button><button type="button" class="btn" id="share">Share result</button><button type="button" class="btn" id="push" hidden>Add to leaderboard</button></div>
     <p class="hint" id="shareNote" role="status"></p>
   </section>
+
+  <section id="board" hidden>
+    <h3>Leaderboard</h3>
+    <p class="hint">Fastest Free Write scores.</p>
+    <ol id="leaders"></ol>
+  </section>
+
+  <dialog id="nameBox">
+    <form id="nameForm" method="dialog">
+      <h3>Your name</h3>
+      <p class="hint">Your name and score will be visible to everyone.</p>
+      <input id="playerName" minlength="2" maxlength="20" required autocomplete="nickname">
+      <p class="notice" id="nameError" role="alert"></p>
+      <div class="btns"><button type="submit" class="btn main" id="send">Add</button><button type="button" class="btn" id="cancel">Cancel</button></div>
+    </form>
+  </dialog>
 
   <section id="history" hidden>
     <h3>Your recent runs</h3>

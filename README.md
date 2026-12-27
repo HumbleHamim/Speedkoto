@@ -6,6 +6,8 @@ A typing speed test for English and Banglish: https://speedkoto.pages.dev
 - **Practice:** type the given English or Banglish text.
 - **Assisted button (phones):** on uses the phone's keyboard, off uses the built-in one.
 - Results, graph, best scores and history are stored only in your browser.
+- **Leaderboard (Free Write only):** top 100. Only the name, score and keyboard type are sent, never the text you type.
+  Uses a Pages Function (`functions/api/leaderboard.js`) and a D1 database bound as `DB`.
 
 ## Run it
 Open `index.html` in a browser. No build step.

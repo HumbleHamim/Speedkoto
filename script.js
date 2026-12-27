@@ -236,6 +236,14 @@ function finish() {
   $("stage").hidden = true;
   $("result").hidden = false;
   $("shareNote").textContent = "";
+  // Leaderboard: Free Write only, and at least 15 seconds so a short burst can't top it
+  entry = !practice && wpm > 0 && seconds >= 15
+    ? { wpm, seconds: Math.round(seconds), input: !touch ? "laptop" : settings.assisted ? "phone keyboard" : "our keyboard" }
+    : null;
+  $("push").hidden = !entry;
+  $("push").disabled = false;
+  $("push").textContent = "Add to leaderboard";
+  if (!practice && !entry) $("shareNote").textContent = "Type for at least 15 seconds to join the leaderboard.";
   $("result").scrollIntoView({ block: "start" });
 }
 
@@ -314,6 +322,68 @@ $("share").addEventListener("click", async () => {
   $("shareNote").textContent = copied ? "Picture saved and message copied." : "Picture saved.";
 });
 
+/* ---------- leaderboard ---------- */
+let entry = null;     // the finished score that can be added
+
+function playerId() {
+  let id = store.get("player", "");
+  if (!id) {
+    id = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
+    store.set("player", id);
+  }
+  return id;
+}
+
+async function loadBoard() {
+  try {
+    const res = await fetch("/api/leaderboard");
+    if (!res.ok) return;
+    const { scores } = await res.json();
+    $("leaders").innerHTML = "";
+    for (const s of scores) {
+      const li = document.createElement("li");
+      const name = document.createElement("span"), how = document.createElement("small"), wpm = document.createElement("b");
+      name.textContent = s.name;              // textContent, so names are never run as HTML
+      how.textContent = s.input;
+      wpm.textContent = s.wpm + " WPM";
+      name.append(how);
+      li.append(name, wpm);
+      $("leaders").append(li);
+    }
+    if (!scores.length) $("leaders").textContent = "No scores yet. Be the first!";
+    $("board").hidden = false;
+  } catch (e) {}       // offline or opened as a file: no leaderboard
+}
+
+$("push").addEventListener("click", () => {
+  $("playerName").value = store.get("name", "");
+  $("nameError").textContent = "";
+  $("nameBox").showModal();
+});
+$("cancel").addEventListener("click", () => $("nameBox").close());
+$("nameForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const sending = entry, name = $("playerName").value.trim();
+  if (!sending) return;
+  $("send").disabled = true;
+  try {
+    const res = await fetch("/api/leaderboard", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: playerId(), name, ...sending }) });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error);
+    store.set("name", name);
+    $("nameBox").close();
+    $("push").disabled = true;
+    $("push").textContent = "Added ✓";
+    if (data.best > sending.wpm) $("shareNote").textContent = `The leaderboard keeps your best: ${data.best} WPM.`;
+    await loadBoard();
+  } catch (err) {
+    $("nameError").textContent = err instanceof TypeError || err instanceof SyntaxError
+      ? "Couldn't reach the leaderboard. Try again." : err.message;
+  }
+  $("send").disabled = false;
+});
+
 /* ---------- input ---------- */
 box.addEventListener("input", () => {
   const next = clean(box.value);
@@ -344,7 +414,7 @@ document.addEventListener("selectionchange", () => {
     box.setSelectionRange(box.value.length, box.value.length);
   }
 });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") reset(true); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("nameBox").open) reset(true); });
 
 /* ---------- our keyboard ---------- */
 function edit(remove, insert) {
@@ -472,4 +542,5 @@ $("theme").addEventListener("click", () => {
 
 showTopic();
 showHistory();
+loadBoard();
 reset(!touch);
