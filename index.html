@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speed Koto? | English and Banglish typing speed test</title>
+<meta name="description" content="Tomar typing speed koto? Type freely or practise in English and Banglish.">
+<meta name="theme-color" content="#1b1e1d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="./">Speed <span>Koto?</span></a>
+    <button id="theme" class="round" type="button" aria-label="Switch light or dark mode">◐</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="hello">Tomar typing speed koto?</p>
+  <h1>Type in English or Banglish.</h1>
+
+  <div class="controls">
+    <div class="seg" id="mode" role="group" aria-label="Mode">
+      <button type="button" data-v="free">Free Write</button>
+      <button type="button" data-v="practice">Practice</button>
+    </div>
+    <div class="seg" id="lang" role="group" aria-label="Practice language">
+      <button type="button" data-v="banglish">Banglish</button>
+      <button type="button" data-v="english">English</button>
+    </div>
+    <div class="seg" id="time" role="group" aria-label="Seconds">
+      <button type="button" data-v="15">15s</button>
+      <button type="button" data-v="30">30s</button>
+      <button type="button" data-v="60">60s</button>
+      <button type="button" data-v="0" id="open">∞</button>
+    </div>
+    <button type="button" id="assist" aria-pressed="true" hidden><i></i>Assisted</button>
+  </div>
+  <p class="hint" id="assistHint" hidden></p>
+
+  <section id="stage">
+    <div class="stats">
+      <div><b id="wpm">0</b><span>WPM</span></div>
+      <div><b id="clock">30</b><span id="clockLabel">seconds left</span></div>
+      <div id="accBox"><b id="acc">100%</b><span>accuracy</span></div>
+    </div>
+
+    <p class="topic" id="topicRow"><span id="topic"></span> <button type="button" id="nextTopic" class="link">another idea</button></p>
+
+    <div id="typing">
+      <div id="prompt" aria-hidden="true"></div>
+      <textarea id="box" aria-label="Typing box" rows="6" placeholder="Start typing... ja mone ashe likho."></textarea>
+    </div>
+    <p class="notice" id="notice" role="status"></p>
+
+    <div class="btns">
+      <button type="button" class="btn main" id="finish">Finish</button>
+      <button type="button" class="btn" id="restart">Restart</button>
+    </div>
+  </section>
+
+  <section id="result" hidden>
+    <p class="hello" id="resultTag"></p>
+    <h2><span id="rWpm">0</span> WPM</h2>
+    <p class="best" id="rBest"></p>
+    <div class="cards" id="rCards"></div>
+    <figure>
+      <svg id="graph" viewBox="0 0 600 180" role="img" aria-label="Speed over time"></svg>
+      <figcaption>Speed over time (WPM)</figcaption>
+    </figure>
+    <p id="rKeys"></p>
+    <div class="btns"><button type="button" class="btn main" id="again">Try again</button></div>
+  </section>
+
+  <section id="history" hidden>
+    <h3>Your recent runs</h3>
+    <ul id="runs"></ul>
+    <button type="button" class="link" id="clear">clear history and best scores</button>
+  </section>
+</main>
+
+<footer class="wrap">
+  What you type stays on your device. Made by <a href="https://humblehamim.pages.dev/">Hamim</a>.
+</footer>
+
+<div id="kb" hidden></div>
+
+<script src="texts.js"></script>
+<script src="keyboard.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,32 +1,36 @@
-# Python WPM Typing Test
+# Speed Koto?
 
-A command-line tool written in Python that measures your typing speed and calculates your Words Per Minute (WPM). It utilizes the curses module to provide an enhanced terminal interface, live color-coded feedback, scrolling prompts, and high-score persistence.
+A typing speed test for English and Banglish: https://speedkoto.pages.dev
 
-## Features
+- **Free Write:** type anything. The clock pauses after 3 seconds without typing.
+- **Practice:** type the given English or Banglish text.
+- **Assisted button (phones):** on uses the phone's keyboard, off uses the built-in one.
+- Results, graph, best scores and history are stored only in your browser.
 
-- **Real-Time WPM & Accuracy:** Measures your typing speed and error rate live as you type.
-- **Scrolling Prompts:** Automatically handles prompts of any length with smooth line-wrapping and terminal boundary safety.
-- **Terminal Resize Handling:** Pauses gracefully if the window is resized below minimum usable dimensions.
-- **High Score Tracking:** Saves your personal best speed and accuracy to a local file.
-- **Input Safety:** Strictly filters input to accept printable characters while properly handling Backspace and ESC exits.
+## Run it
+Open `index.html` in a browser. No build step.
 
+## Deploy on Cloudflare Pages
+1. Cloudflare dashboard, then Workers & Pages, then create a Pages project and import this Git repository.
+2. Framework preset: None. Build command: empty. Output directory: `/`
+3. Use the project name `speedkoto`.
 
-## Prerequisites
-- Python 3.x
-- *(Note: `curses` comes built-in with Python on Linux/macOS. If you are on Windows, you will need to install the Windows-compatible curses wrapper)*:
-  ```bash
-  pip install windows-curses
+## Add practice lines
+Edit `texts.js`.
 
+## Terminal version (Python)
+The original command-line test is still here: `main.py` and `texts.txt`.
 
-## How to Run
+On Windows, first install curses support:
 
-1. Clone the repository and navigate into the folder:
-   ```bash
-   git clone https://github.com/MrHamim1050/Python-WPM-Typing-Test.git 
-   
-   cd Python-WPM-Typing-Test
+```bash
+pip install windows-curses
+```
 
-2) Run the script:
- ```bash
+Then run:
+
+```bash
+git clone https://github.com/HumbleHamim/Python-WPM-Typing-Test.git
+cd Python-WPM-Typing-Test
 python main.py
-
+```
