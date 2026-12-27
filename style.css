@@ -82,16 +82,30 @@ footer{padding-top:26px;padding-bottom:30px;border-top:1px solid var(--line);col
 /* our keyboard */
 #kb{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--surface);border-top:1px solid var(--line);padding:6px 3px calc(8px + env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
 .row{display:flex;justify-content:center;max-width:600px;margin:0 auto}
-.key{flex:1 1 0;min-width:0;height:48px;padding:3px 2.5px;border:0;background:none;position:relative;-webkit-tap-highlight-color:transparent}
-.key>span{display:flex;align-items:center;justify-content:center;height:100%;border-radius:6px;background:var(--key);font-size:1.2rem}
+.key{flex:1 1 0;min-width:0;height:min(var(--kh),11vh);padding:3px 2.5px;border:0;background:none;position:relative;-webkit-tap-highlight-color:transparent}
+.key>span{display:flex;align-items:center;justify-content:center;height:100%;border-radius:6px;background:var(--key);font-size:calc(var(--kh) * .42)}
 .key small{position:absolute;top:2px;right:6px;font-size:.6rem;color:var(--ash)}
 .key.wide{flex-grow:1.5}
+.key[data-act="page"]>span{white-space:nowrap;font-size:1rem}
 .key.space{flex-grow:4.5}
 .key.spacer{flex-grow:.5;pointer-events:none}
 .key.down>span{background:var(--green);color:var(--on-green)}
 .key.char.down::after{content:attr(data-pop);position:absolute;left:50%;bottom:100%;transform:translateX(-50%);min-width:44px;padding:6px 0;border-radius:8px;background:var(--green);color:var(--on-green);font-size:1.7rem;text-align:center;z-index:2}
 .key.lock>span{background:var(--green);color:var(--on-green)}
-.num .key{height:42px}
+.num .key{height:min(calc(var(--kh) - 6px),10vh)}
+.bar{display:flex;justify-content:space-between;max-width:600px;margin:0 auto}
+.opt{background:none;border:0;color:var(--ash);font-weight:600;font-size:.9rem;padding:6px 12px;min-height:36px}
+.panel{max-width:600px;margin:0 auto 6px;padding:0 10px;max-height:32vh;overflow-y:auto;touch-action:pan-y}
+.pref{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.pref .opt{border:1px solid var(--line);border-radius:8px;min-width:44px}
+.pref .opt.on{background:var(--green);border-color:var(--green);color:var(--on-green)}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper b{min-width:88px;text-align:center;font-weight:600}
+#kb.flat .key:not(.down):not(.lock)>span{background:none}
+#kb.nopop .key.char.down::after{display:none}
+/* leave room for the text box when the keyboard is tall */
+.kb-open #box{height:130px}
+.practice.kb-open #box{height:100%}
 
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

@@ -322,6 +322,8 @@ let lastSpace = 0;
 const keyboard = createKeyboard(kbEl, {
   onChar: (c) => edit(0, c),
   onBackspace: () => edit(1, ""),
+  onResize: () => showKeyboard(true),
+  onHide: () => { showKeyboard(false); box.blur(); },
   onSpace: () => {
     const before = box.value.slice(0, box.selectionStart);
     // double space gives a full stop (Free Write only)
@@ -331,10 +333,35 @@ const keyboard = createKeyboard(kbEl, {
   },
 });
 
+// While our keyboard is open there is one extra history entry,
+// so the phone's Back button closes the keyboard instead of leaving the site.
+let popping = false;
+
 function showKeyboard(show) {
+  const wasOpen = !kbEl.hidden;
   kbEl.hidden = !show;
+  document.body.classList.toggle("kb-open", show);
+  if (show && !history.state?.kb) history.pushState({ kb: true }, "");
+  else if (!show && wasOpen && history.state?.kb && !popping) { popping = true; history.back(); }
+  if (!show) keyboard.closeSettings();
   document.body.style.paddingBottom = show ? kbEl.offsetHeight + "px" : "";
 }
+
+window.addEventListener("popstate", () => {
+  if (popping) {                       // our own history.back()
+    popping = false;
+    if (!kbEl.hidden) history.pushState({ kb: true }, "");
+  } else if (!kbEl.hidden) {           // the person pressed Back
+    popping = true;
+    showKeyboard(false);
+    popping = false;
+    box.blur();
+  }
+});
+if (history.state?.kb) history.replaceState(null, "");   // left over after a reload
+
+// A tap on the box brings the keyboard back if it is still focused
+box.addEventListener("click", () => { if (ownKeyboard() && kbEl.hidden && !run.done) showKeyboard(true); });
 
 box.addEventListener("focus", () => {
   if (!touch) return;
