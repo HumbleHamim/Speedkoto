@@ -1,6 +1,6 @@
 # Speed Koto?
 
-A typing speed test for English and Banglish: https://speedkoto.pages.dev
+A typing speed test for English and Banglish. Try it at https://speedkoto.pages.dev
 
 - **Free Write:** type anything. The clock pauses after 3 seconds without typing.
 - **Practice:** type the given English or Banglish text.
