@@ -1,22 +1,31 @@
 # Speed Koto?
 
-A typing speed test for English and Banglish. Try it at https://speedkoto.pages.dev
+**Tomar typing speed koto?** A typing speed test made for people who type in English and Banglish.
 
-- **Free Write:** type anything. The clock pauses after 3 seconds without typing.
-- **Practice:** type the given English or Banglish text.
-- **Assisted button (phones):** on uses the phone's keyboard, off uses the built-in one.
-- Results, graph, best scores and history are stored only in your browser.
-- **Leaderboard (Free Write only):** top 100. Only the name, score and keyboard type are sent, never the text you type.
-  Uses a Pages Function (`functions/api/leaderboard.js`) and a D1 database bound as `DB`.
+**Try it: [speedkoto.pages.dev](https://speedkoto.pages.dev)**
 
-## Run it
-Open `index.html` in a browser. No build step.
+## Why I made it
+Most typing tests give you a paragraph to copy. Real typing is different: we write our own thoughts, often in Banglish. Speed Koto measures that too.
 
-## Deploy on Cloudflare Pages
-1. Cloudflare dashboard, then Workers & Pages, then create a Pages project and import this Git repository.
-2. Framework preset: None. Build command: empty. Output directory: `/`
-3. Use the project name `speedkoto`.
+## Features
+- **Free Write:** type anything you like and see your speed.
+- **Practice:** copy English or Banglish lines and check your accuracy.
+- **Own keyboard on phones:** turn **Assisted** off to type without suggestions or autocorrect. Height and other settings can be changed.
+- **Leaderboard:** share your best Free Write speed.
+- **Results:** speed graph, personal bests, history and a shareable score card.
+- **Dark and light mode.**
 
-## Add practice lines
-Edit `texts.js`.
+## How speed is counted
+- 5 characters count as 1 word (WPM = words per minute).
+- In Practice, only correct characters count.
+- In Free Write, the clock pauses when you stop for 3 seconds, and common random key mashing doesn't count.
+- A leaderboard run must be at least 15 seconds long.
 
+## Privacy
+What you type stays on your device. If you join the leaderboard, only your name, score and keyboard type are sent.
+
+## Built with
+HTML, CSS and JavaScript, hosted on Cloudflare Pages. The leaderboard uses Pages Functions and a D1 database.
+
+## Made by
+[Humble Hamim](https://humblehamim.pages.dev/)
